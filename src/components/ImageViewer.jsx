@@ -8,14 +8,18 @@ const ImageViewer = ({ imageUrl }) => {
     <div className="absolute inset-0 z-[100] bg-slate-900 flex flex-col items-center justify-center">
       {!hasError ? (
         <>
+          <div 
+            className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 transform scale-110" 
+            style={{ backgroundImage: `url(${imageUrl})` }}
+          />
           <img 
             src={imageUrl} 
             alt="Location to guess"
-            className="w-full h-full object-cover transition-opacity duration-1000"
+            className="relative z-10 w-full h-full object-contain transition-opacity duration-1000"
             onError={() => setHasError(true)}
           />
           {/* Optional vignette for dramatic effect */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-transparent to-black/40 pointer-events-none" />
+          <div className="absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-transparent to-black/40 pointer-events-none" />
         </>
       ) : (
         <div className="flex flex-col items-center justify-center gap-4 text-slate-500 animate-fadeIn">
